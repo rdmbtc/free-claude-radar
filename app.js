@@ -29,6 +29,7 @@
     downloadJsonBtn: document.getElementById("downloadJsonBtn"),
     submitTopBtn: document.getElementById("submitTopBtn"),
     submitFooterBtn: document.getElementById("submitFooterBtn"),
+    communityNotice: document.getElementById("communityNotice"),
   };
 
   function escapeHtml(str) {
@@ -44,6 +45,7 @@
       case "permanent": return { label: "PERMANENT FREE", cls: "tag-permanent" };
       case "trial": return { label: "TRIAL CREDIT", cls: "tag-trial" };
       case "local": return { label: "LOCAL OFFLINE", cls: "tag-local" };
+      case "community": return { label: "UNOFFICIAL · PROMO", cls: "tag-community" };
       case "retired": return { label: "RETIRED", cls: "tag-retired" };
       default: return { label: cat.toUpperCase(), cls: "tag-local" };
     }
@@ -67,10 +69,11 @@
   }
 
   function updateKPIs() {
-    const active = state.providers.filter((p) => p.category !== "retired");
+    // Count only official active entries so unofficial promos never inflate official KPIs
+    const officialActive = state.providers.filter((p) => p.category !== "retired" && p.category !== "community");
     el.kpiPermanent.textContent = state.providers.filter((p) => p.category === "permanent").length;
-    el.kpiNoCard.textContent = active.filter((p) => p.noCard).length;
-    el.kpiTools.textContent = active.filter((p) => p.toolCalling === "verified").length;
+    el.kpiNoCard.textContent = officialActive.filter((p) => p.noCard).length;
+    el.kpiTools.textContent = officialActive.filter((p) => p.toolCalling === "verified").length;
     if (state.catalog?.updated_at) {
       el.kpiUpdated.textContent = state.catalog.updated_at;
     }
@@ -78,10 +81,11 @@
 
   function matchesFilter(p) {
     if (state.filter === "permanent" && p.category !== "permanent") return false;
-    if (state.filter === "no-card" && !(p.noCard && p.category !== "retired")) return false;
+    if (state.filter === "no-card" && !(p.noCard && p.category !== "retired" && p.category !== "community")) return false;
     if (state.filter === "tool-verified" && p.toolCalling !== "verified") return false;
     if (state.filter === "trial" && p.category !== "trial") return false;
     if (state.filter === "local" && p.category !== "local") return false;
+    if (state.filter === "community" && p.category !== "community") return false;
     if (state.filter === "retired" && p.category !== "retired") return false;
 
     if (state.search) {
@@ -93,6 +97,9 @@
   }
 
   function renderDirectory() {
+    if (el.communityNotice) {
+      el.communityNotice.hidden = state.filter !== "community";
+    }
     const items = state.providers.filter(matchesFilter);
     if (!items.length) {
       el.providerGrid.innerHTML = `<div class="empty-box">No providers match this filter. Try clearing the search box.</div>`;
@@ -102,17 +109,22 @@
     el.providerGrid.innerHTML = items.map((p) => {
       const isSelected = state.selectedIds.includes(p.id);
       const isRetired = p.category === "retired";
+      const isCommunity = p.category === "community";
+      const isApiCompatible = p.apiCompatible !== false && !isRetired;
       const cat = categoryMeta(p.category);
       const tool = toolMeta(p.toolCalling);
       const priv = privacyBadge(p.privacyLevel);
       const btnText = isRetired
         ? "Retired"
-        : isSelected
-          ? "✓ In Stack"
-          : "+ Add to Stack";
+        : !isApiCompatible
+          ? "Web / MCP Only"
+          : isSelected
+            ? "✓ In Stack"
+            : "+ Add to Stack";
+      const linkText = isRetired ? "Status ↗" : !isApiCompatible ? "Open Site ↗" : "Get Key ↗";
 
       return `
-        <article class="provider-card ${isSelected ? "selected" : ""} ${isRetired ? "retired" : ""}">
+        <article class="provider-card ${isSelected ? "selected" : ""} ${isRetired ? "retired" : ""} ${isCommunity ? "community" : ""}">
           <div class="card-top">
             <h3 class="card-title">${escapeHtml(p.name)}</h3>
             <span class="tag ${cat.cls}">${escapeHtml(cat.label)}</span>
@@ -135,10 +147,10 @@
               type="button"
               class="btn btn-sm ${isSelected ? "btn-primary" : "btn-ghost"}"
               data-toggle-id="${escapeHtml(p.id)}"
-              ${isRetired ? "disabled" : ""}
+              ${!isApiCompatible ? "disabled" : ""}
             >${btnText}</button>
             <a class="btn btn-ghost btn-sm btn-icon-link" href="${escapeHtml(p.signupUrl)}" target="_blank" rel="noopener noreferrer">
-              ${isRetired ? "Status ↗" : "Get Key ↗"}
+              ${linkText}
             </a>
           </div>
         </article>
@@ -262,7 +274,17 @@
     }
 
     el.jsonTitle.textContent = "config.json (Claude Code Router Format)";
-    const providers = selected.map((p) => p.ccrProviderBlock).filter(Boolean);
+    const providers = selected.map((p) => {
+      if (p.ccrProviderBlock) return p.ccrProviderBlock;
+      if (!p.baseUrl) return null;
+      const base = p.baseUrl.replace(/\/$/, "");
+      return {
+        name: p.omnirouteProviderKey || p.id,
+        api_base_url: base.endsWith("/chat/completions") ? base : `${base}/chat/completions`,
+        api_key: p.category === "local" ? "local" : `$${p.envVar || "API_KEY"}`,
+        models: [String(p.bestModels || "model-id").split(",")[0].trim()],
+      };
+    }).filter(Boolean);
     const primary = providers[0];
     const fallbackRef = primary ? `${primary.name},${primary.models[0]}` : "provider,model";
     const bg = providers[1] || primary;

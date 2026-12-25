@@ -109,12 +109,17 @@
             <button type="button" class="pill-btn" data-filter="tool-verified">Tool Calling Verified</button>
             <button type="button" class="pill-btn" data-filter="trial">Trial Credits</button>
             <button type="button" class="pill-btn" data-filter="local">Local</button>
+            <button type="button" class="pill-btn pill-warn" data-filter="community">Unofficial / Promo</button>
             <button type="button" class="pill-btn" data-filter="retired">Retired</button>
           </div>
           <label class="search-wrap" aria-label="Search providers">
             <span class="search-icon" aria-hidden="true">/</span>
             <input type="search" id="searchInput" placeholder="Search provider or model..." autocomplete="off" />
           </label>
+        </div>
+
+        <div class="community-notice" id="communityNotice" hidden>
+          <strong>Unofficial / Community Promos:</strong> Third-party relays and limited-time promos change or expire without notice and can inspect prompts. Use them for throwaway/test code only — never private or client repositories.
         </div>
 
         <div class="provider-grid" id="providerGrid" aria-live="polite">
