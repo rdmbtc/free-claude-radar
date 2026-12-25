@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Claude Radar — Self-Hosted OmniRoute + Official Free LLM APIs</title>
+  <meta name="description" content="Zero-backend directory of official free LLM API tiers and a client-side config builder for running Claude Code through your own local OmniRoute (localhost:20128) or Claude Code Router." />
+  <meta name="theme-color" content="#0D0E10" />
+  <meta property="og:title" content="Free Claude Radar — Run Claude Code with Official Free APIs" />
+  <meta property="og:description" content="Pick official free LLM tiers, order your failover stack, and generate local OmniRoute or CCR commands in your browser. Zero backend, zero keys stored." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://free-claude-radar.pages.dev" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Free Claude Radar Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 256 256" fill="none">
+            <path d="M46 34C46 28.5 50.5 24 56 24H142C184 24 212 50 212 89C212 119 194 142 165 150L132 150L132 113C151 113 163 103 163 89C163 74 151 64 132 64H96V222C96 227.5 91.5 232 86 232H56C50.5 232 46 227.5 46 222V34Z" fill="#F4F4F0"/>
+            <path d="M114 132H164L217 220C220 225.2 216.3 232 210.2 232H166C162.8 232 159.9 230.3 158.3 227.5L114 152V132Z" fill="#FF3B1D"/>
+          </svg>
+        </span>
+        <span class="brand-name">FREE CLAUDE <span class="accent">RADAR</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#directory">Directory</a>
+        <a href="#builder">Config Builder</a>
+        <a href="#setup">OmniRoute Setup</a>
+        <a href="#privacy">Privacy &amp; Weak PC</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm submit-btn" id="submitTopBtn" href="https://github.com/rdmdev/free-claude-radar/issues/new?template=submit-provider.yml" target="_blank" rel="noopener noreferrer">
+        + Submit API
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          100% SELF-HOSTED ON LOCALHOST · ZERO SHARED PROXY · NO KEYS STORED
+        </div>
+
+        <h1 class="hero-title">
+          Run Claude Code<br />
+          <span class="accent">for $0.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Official free LLM API tiers plus a client-side config builder for your own local <strong>OmniRoute</strong>
+          gateway on <code>127.0.0.1:20128</code>. You keep full control of your keys — this site has no backend and never proxies traffic.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#builder" class="btn btn-primary btn-lg">Build My Fallback Stack ↓</a>
+          <a href="#directory" class="btn btn-ghost btn-lg">Browse Free APIs</a>
+        </div>
+
+        <div class="kpi-strip" id="kpiStrip" aria-label="Catalog summary">
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiPermanent">—</div>
+            <div class="kpi-label">Permanent Free Tiers</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiNoCard">—</div>
+            <div class="kpi-label">No Card Required</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiTools">—</div>
+            <div class="kpi-label">Tool Calling Verified</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value kpi-vermilion" id="kpiUpdated">2026-12-25</div>
+            <div class="kpi-label">Catalog Updated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Directory -->
+    <section class="section" id="directory">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // VERIFIED DIRECTORY</div>
+            <h2>Official Free LLM APIs</h2>
+          </div>
+          <p class="section-desc">
+            No gray-market 24-hour trial dumps. Toggle providers below to add or remove them from your local failover chain.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-pills" id="filterPills" role="group" aria-label="Filter providers">
+            <button type="button" class="pill-btn active" data-filter="all">All</button>
+            <button type="button" class="pill-btn" data-filter="permanent">Permanent Free</button>
+            <button type="button" class="pill-btn" data-filter="no-card">No Card</button>
+            <button type="button" class="pill-btn" data-filter="tool-verified">Tool Calling Verified</button>
+            <button type="button" class="pill-btn" data-filter="trial">Trial Credits</button>
+            <button type="button" class="pill-btn" data-filter="local">Local</button>
+            <button type="button" class="pill-btn" data-filter="retired">Retired</button>
+          </div>
+          <label class="search-wrap" aria-label="Search providers">
+            <span class="search-icon" aria-hidden="true">/</span>
+            <input type="search" id="searchInput" placeholder="Search provider or model..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="provider-grid" id="providerGrid" aria-live="polite">
+          <div class="loading-box">Loading catalog from <code>data/providers.json</code>…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Config Builder -->
+    <section class="section section-alt" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // CLIENT-SIDE GENERATOR</div>
+            <h2>Local Router Stack Builder</h2>
+          </div>
+          <p class="section-desc">
+            Order your failover chain. Everything runs in browser memory and emits placeholder key names only — never paste real secrets here.
+          </p>
+        </div>
+
+        <div class="builder-layout">
+          <!-- Left: Ordered Chain -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Your Failover Chain</h3>
+              <span class="count-badge" id="stackCount">0 selected</span>
+            </div>
+            <p class="panel-hint">If #1 returns HTTP <code>429</code> or times out, your local router moves straight to #2.</p>
+
+            <div class="stack-list" id="stackList"></div>
+
+            <div class="panel-footer">
+              <button type="button" class="btn btn-ghost btn-sm" id="resetStackBtn">Reset Default Stack</button>
+              <a href="#directory" class="btn btn-ghost btn-sm">+ Pick More Providers</a>
+            </div>
+          </div>
+
+          <!-- Right: Generated Commands + JSON -->
+          <div class="panel">
+            <div class="toggle-row">
+              <div class="seg-group" role="group" aria-label="Select local router">
+                <button type="button" class="seg-btn active" data-router="omniroute">OmniRoute (Recommended)</button>
+                <button type="button" class="seg-btn" data-router="ccr">Claude Code Router (CCR)</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Select shell">
+                <button type="button" class="seg-btn active" data-shell="powershell">PowerShell</button>
+                <button type="button" class="seg-btn" data-shell="bash">macOS / Linux</button>
+              </div>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span id="cmdTitle">OmniRoute CLI Setup (localhost:20128)</span>
+                <button type="button" class="copy-btn" data-copy-target="cmdOutput">Copy</button>
+              </div>
+              <pre><code id="cmdOutput"></code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span id="jsonTitle">Failover Blueprint (Placeholder Keys Only)</span>
+                <div class="code-actions">
+                  <button type="button" class="copy-btn" id="downloadJsonBtn">Download JSON</button>
+                  <button type="button" class="copy-btn" data-copy-target="jsonOutput">Copy JSON</button>
+                </div>
+              </div>
+              <pre class="code-scroll"><code id="jsonOutput"></code></pre>
+            </div>
+
+            <div class="gotcha-note">
+              <strong>Important:</strong> Keep <code>ANTHROPIC_BASE_URL</code> set to <code>http://localhost:20128</code> with <strong>no <code>/v1</code> suffix</strong>. Claude Code appends <code>/v1/messages</code> automatically.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Step OmniRoute Setup -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 // LOCALHOST ONLY</div>
+            <h2>4-Step OmniRoute Setup</h2>
+          </div>
+          <p class="section-desc">
+            You install and run the gateway on your own computer. There is no external Dr RDM server to connect to.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Grab 2–3 Free API Keys</h3>
+            <p>Create accounts directly on Google AI Studio, Groq, OpenRouter, or NVIDIA NIM from the directory above. Zero credit cards required for permanent free tiers.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Install Locally via npm</h3>
+            <p>Install both CLIs on your PC with Node.js: <code>npm install -g omniroute @anthropic-ai/claude-code</code>. Check your setup anytime with <code>omniroute doctor</code>.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Configure Your Fallback Combo</h3>
+            <p>Run <code>omniroute serve</code> and open <code>http://localhost:20128</code>. Add your own keys under <strong>Providers</strong> and order them in a failover combo.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">04</div>
+            <h3>Launch Claude Code</h3>
+            <p>Run <code>omniroute setup-claude</code> once, then start coding with <code>omniroute launch</code> — or export <code>ANTHROPIC_BASE_URL</code> manually from the builder above.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Privacy & Weak PC Reality -->
+    <section class="section section-alt" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 // REALITY CHECK</div>
+            <h2>Privacy &amp; Weak-PC Notes</h2>
+          </div>
+        </div>
+
+        <div class="reality-grid">
+          <article class="reality-card">
+            <div class="reality-tag warn-tag">PRIVACY FIRST</div>
+            <h3>Don’t Feed Private Repos to Free Cloud Tiers</h3>
+            <p>
+              Some free developer APIs (including Gemini free tier outside EU/UK/EEA and certain routed OpenRouter endpoints) may log prompts or use them to improve models.
+            </p>
+            <ul class="clean-list">
+              <li>Use free tiers for side projects, learning, and open-source code.</li>
+              <li>For client or employer repositories, stick to zero-retention paid plans or offline local models.</li>
+              <li>Never paste your real API keys into any public website or GitHub repo.</li>
+            </ul>
+          </article>
+
+          <article class="reality-card">
+            <div class="reality-tag">INTEL HD / CPU-ONLY PCS</div>
+            <h3>Why a Local Router Beats Local 4B Models</h3>
+            <p>
+              On integrated graphics like Intel HD Graphics, small local models struggle with reliable Claude Code <code>tool_use</code> edits, while big coding models crawl at 1–4 tokens/sec.
+            </p>
+            <ul class="clean-list">
+              <li><code>OmniRoute</code> uses minimal RAM locally because inference runs on provider GPUs/LPUs.</li>
+              <li>Use <code>Ollama</code> as a last-resort offline fallback for quick questions or private snippets.</li>
+              <li>Always test your chain with <code>omniroute simulate "fix bug"</code> before a long session.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="none">
+            <path d="M46 34C46 28.5 50.5 24 56 24H142C184 24 212 50 212 89C212 119 194 142 165 150L132 150L132 113C151 113 163 103 163 89C163 74 151 64 132 64H96V222C96 227.5 91.5 232 86 232H56C50.5 232 46 227.5 46 222V34Z" fill="#F4F4F0"/>
+            <path d="M114 132H164L217 220C220 225.2 216.3 232 210.2 232H166C162.8 232 159.9 230.3 158.3 227.5L114 152V132Z" fill="#FF3B1D"/>
+          </svg>
+        </span>
+        <div>
+          <div class="footer-title">Dr RDM (<code>@rdmdev</code>)</div>
+          <div class="footer-note">Static catalog · Zero backend · Self-host locally on <code>127.0.0.1</code></div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a id="submitFooterBtn" href="https://github.com/rdmdev/free-claude-radar/issues/new?template=submit-provider.yml" target="_blank" rel="noopener noreferrer">+ Submit Provider (PR / Issue)</a>
+        <a href="https://www.youtube.com/@rdmdev" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://x.com/rdmnad" target="_blank" rel="noopener noreferrer">X (@rdmnad)</a>
+        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener noreferrer">OmniRoute GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

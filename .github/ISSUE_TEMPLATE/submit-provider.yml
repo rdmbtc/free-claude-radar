@@ -1,0 +1,56 @@
+name: Submit Free LLM API Provider
+description: Propose an official, no-abuse free LLM API tier for Free Claude Radar.
+title: "[Provider]: "
+labels: ["provider-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit only **official developer free tiers or one-time trial credits**.
+        No gray-market 24-hour proxy aggregators, stolen tokens, or referral links.
+  - type: input
+    id: name
+    attributes:
+      label: Provider name
+      placeholder: Example: Groq Cloud
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official API signup URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: base_url
+    attributes:
+      label: OpenAI-compatible Base URL
+      placeholder: https://api.example.com/v1
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Tier type
+      options:
+        - Permanent free tier (no card)
+        - One-time trial credit
+        - Local offline runtime
+        - Report retired / broken provider
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Best coding models & limits
+      placeholder: model-name — 20 RPM / 500 RPD
+    validations:
+      required: true
+  - type: textarea
+    id: tool_calling
+    attributes:
+      label: Tool calling & privacy notes
+      placeholder: Does it work with Claude Code / OmniRoute tool_use? Does the free tier log prompts for training?
+    validations:
+      required: true
