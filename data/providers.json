@@ -1,7 +1,7 @@
 {
   "site_name": "Free Claude Radar",
   "site_url": "https://free-claude-radar.pages.dev",
-  "repo_url": "https://github.com/rdmdev/free-claude-radar",
+  "repo_url": "https://github.com/rdmbtc/free-claude-radar",
   "updated_at": "2026-12-25",
   "disclaimer": "Static catalog only. Zero hosted proxy, zero shared keys, zero backend. Self-host OmniRoute or Claude Code Router locally on 127.0.0.1 using your own official API keys.",
   "providers": [
