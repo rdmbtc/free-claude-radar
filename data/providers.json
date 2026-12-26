@@ -2,7 +2,7 @@
   "site_name": "Free Claude Radar",
   "site_url": "https://free-claude-radar.pages.dev",
   "repo_url": "https://github.com/rdmbtc/free-claude-radar",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "disclaimer": "Static catalog only. Zero hosted proxy, zero shared keys, zero backend. Self-host OmniRoute or Claude Code Router locally on 127.0.0.1 using your own official API keys.",
   "providers": [
     {
@@ -26,7 +26,10 @@
         "name": "gemini",
         "api_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "api_key": "$GEMINI_API_KEY",
-        "models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+        "models": [
+          "gemini-2.5-flash",
+          "gemini-2.5-flash-lite"
+        ]
       }
     },
     {
@@ -50,7 +53,9 @@
         "name": "groq",
         "api_base_url": "https://api.groq.com/openai/v1/chat/completions",
         "api_key": "$GROQ_API_KEY",
-        "models": ["llama-3.3-70b-versatile"]
+        "models": [
+          "llama-3.3-70b-versatile"
+        ]
       }
     },
     {
@@ -74,7 +79,9 @@
         "name": "openrouter",
         "api_base_url": "https://openrouter.ai/api/v1/chat/completions",
         "api_key": "$OPENROUTER_API_KEY",
-        "models": ["openrouter/free"]
+        "models": [
+          "openrouter/free"
+        ]
       }
     },
     {
@@ -98,7 +105,9 @@
         "name": "nvidia",
         "api_base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
         "api_key": "$NVIDIA_API_KEY",
-        "models": ["meta/llama-3.3-70b-instruct"]
+        "models": [
+          "meta/llama-3.3-70b-instruct"
+        ]
       }
     },
     {
@@ -122,7 +131,9 @@
         "name": "mistral",
         "api_base_url": "https://api.mistral.ai/v1/chat/completions",
         "api_key": "$MISTRAL_API_KEY",
-        "models": ["codestral-latest"]
+        "models": [
+          "codestral-latest"
+        ]
       }
     },
     {
@@ -146,7 +157,9 @@
         "name": "cloudflare",
         "api_base_url": "https://api.cloudflare.com/client/v4/accounts/YOUR_ACCOUNT_ID/ai/v1/chat/completions",
         "api_key": "$CLOUDFLARE_API_TOKEN",
-        "models": ["@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+        "models": [
+          "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        ]
       }
     },
     {
@@ -170,7 +183,9 @@
         "name": "cerebras",
         "api_base_url": "https://api.cerebras.ai/v1/chat/completions",
         "api_key": "$CEREBRAS_API_KEY",
-        "models": ["llama-3.3-70b"]
+        "models": [
+          "llama-3.3-70b"
+        ]
       }
     },
     {
@@ -194,7 +209,9 @@
         "name": "fireworks",
         "api_base_url": "https://api.fireworks.ai/inference/v1/chat/completions",
         "api_key": "$FIREWORKS_API_KEY",
-        "models": ["accounts/fireworks/models/deepseek-v3"]
+        "models": [
+          "accounts/fireworks/models/deepseek-v3"
+        ]
       }
     },
     {
@@ -218,7 +235,9 @@
         "name": "cohere",
         "api_base_url": "https://api.cohere.com/compatibility/v1/chat/completions",
         "api_key": "$COHERE_API_KEY",
-        "models": ["command-a-03-2025"]
+        "models": [
+          "command-a-03-2025"
+        ]
       }
     },
     {
@@ -282,7 +301,9 @@
         "name": "ollama",
         "api_base_url": "http://127.0.0.1:11434/v1/chat/completions",
         "api_key": "ollama",
-        "models": ["qwen2.5-coder:7b"]
+        "models": [
+          "qwen2.5-coder:7b"
+        ]
       }
     },
     {
@@ -639,6 +660,86 @@
       "privacy": "IDE workspace tier; check Kiro privacy settings",
       "privacyLevel": "neutral",
       "signupUrl": "https://kiro.dev",
+      "baseUrl": "",
+      "envVar": "",
+      "defaultSelected": false,
+      "omnirouteProviderKey": "",
+      "ccrProviderBlock": null
+    },
+    {
+      "id": "dl-new",
+      "name": "DL.NEW",
+      "badge": "Unofficial",
+      "category": "community",
+      "noCard": true,
+      "toolCalling": "model-dependent",
+      "apiCompatible": true,
+      "bestModels": "deepseek/deepseek-v4.1-flash-1214",
+      "limits": "10M tokens/week (resets Mon 00:00 UTC); ~100-130 requests/week at high cache hit; GitHub login",
+      "contextWindow": "Varies",
+      "privacy": "Third-party gateway; avoid private/work code",
+      "privacyLevel": "warn",
+      "signupUrl": "https://dl.new",
+      "baseUrl": "https://dl.new/v1",
+      "envVar": "DLNEW_API_KEY",
+      "defaultSelected": false,
+      "omnirouteProviderKey": "dlnew",
+      "ccrProviderBlock": null
+    },
+    {
+      "id": "utim-ai",
+      "name": "UTIM AI",
+      "badge": "Unofficial",
+      "category": "community",
+      "noCard": true,
+      "toolCalling": "model-dependent",
+      "apiCompatible": true,
+      "bestModels": "glm-5.3-flash-free, deepseek-v4.1-flash-free, gpt-6-luna-free, llama-4-scout-free (26 free models)",
+      "limits": "Free tier, no card/phone; stated 15M starter tokens (limits inconsistent, check /v1/models)",
+      "contextWindow": "1M",
+      "privacy": "Third-party router; test repos only",
+      "privacyLevel": "warn",
+      "signupUrl": "https://utim.dev/auth?mode=signup",
+      "baseUrl": "https://api.utim.dev/v1",
+      "envVar": "UTIM_API_KEY",
+      "defaultSelected": false,
+      "omnirouteProviderKey": "utim",
+      "ccrProviderBlock": null
+    },
+    {
+      "id": "openhands-micro1",
+      "name": "OpenHands x micro1",
+      "badge": "Promo",
+      "category": "community",
+      "noCard": true,
+      "toolCalling": "verified",
+      "apiCompatible": true,
+      "bestModels": "Claude Opus 5.5, Sonnet 5.5, Fable 5.2, GPT-6.2 Sol, DeepSeek V4.1 Flash, Kimi K3.1 Pro",
+      "limits": "$100 free credits, no card; manual application approval (usually a few hours)",
+      "contextWindow": "Varies",
+      "privacy": "Prompts, code and session logs are sent to micro1 for model training. No NDA code or secrets",
+      "privacyLevel": "warn",
+      "signupUrl": "https://www.openhands.dev/freetokens",
+      "baseUrl": "",
+      "envVar": "OPENHANDS_API_KEY",
+      "defaultSelected": false,
+      "omnirouteProviderKey": "",
+      "ccrProviderBlock": null
+    },
+    {
+      "id": "thegitai",
+      "name": "TheGitAI",
+      "badge": "CLI Only",
+      "category": "community",
+      "noCard": true,
+      "toolCalling": "verified",
+      "apiCompatible": false,
+      "bestModels": "GPT-6.2 Sol, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Claude Haiku 5.5, Grok 4.7 and more (10 models)",
+      "limits": "Free plan with 10 models in the built-in picker; own harness, not a standalone API",
+      "contextWindow": "Varies",
+      "privacy": "Third-party harness; check terms before private repos",
+      "privacyLevel": "warn",
+      "signupUrl": "https://thegit.ai/",
       "baseUrl": "",
       "envVar": "",
       "defaultSelected": false,
